@@ -1,0 +1,363 @@
+﻿@{
+    ViewData["Title"] = "Home - Bal Barber";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+<div class="home-container">
+    <section class="hero-light">
+        <div class="hero-content-light text-center">
+            <div class="hero-icon-light">
+                <i class="fas fa-cut"></i>
+            </div>
+            <h1>✂️ Bal Barber</h1>
+            <p>Experience precision grooming with our expert team and easy online scheduling.</p>
+            <a asp-controller="Appointments" asp-action="Index" class="btn-main-light">Schedule Now</a>
+        </div>
+    </section>
+
+    <section class="features-light">
+        <div class="feature-light">
+            <i class="fas fa-user-check"></i>
+            <h3>Certified Experts</h3>
+            <p>Skilled, professional barbers who prioritize your perfect look.</p>
+        </div>
+        <div class="feature-light">
+            <i class="fas fa-clock"></i>
+            <h3>Time Savings</h3>
+            <p>Manage, reschedule, and book appointments easily on any device.</p>
+        </div>
+        <div class="feature-light">
+            <i class="fas fa-magic"></i>
+            <h3>Modern Styles</h3>
+            <p>Stay ahead of the trend with cutting-edge styles and classic trims.</p>
+        </div>
+    </section>
+
+    <section class="services-light">
+        <h2>Our Services</h2>
+        <div class="service-container">
+            <div class="service-item">
+                <span class="price-badge">$40</span>
+                <h3>Classic Haircut</h3>
+                <p>A precision cut and style, finished with a straight-razor neck shave.</p>
+            </div>
+            <div class="service-item">
+                <span class="price-badge">$30</span>
+                <h3>Beard Trim & Shape</h3>
+                <p>Expert shaping, trimming, and lining to perfect your beard.</p>
+            </div>
+            <div class="service-item">
+                <span class="price-badge">$50</span>
+                <h3>Hot Towel Shave</h3>
+                <p>The ultimate relaxing shave with hot towels, rich lather, and oils.</p>
+            </div>
+            <div class="service-item">
+                <span class="price-badge">$80</span>
+                <h3>The Full Package</h3>
+                <p>The complete experience: a Classic Haircut and a Hot Towel Shave.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-light">
+        <h2>What Our Clients Say</h2>
+        <div class="testimonial-container">
+            <div class="testimonial-item">
+                <blockquote>"Best haircut I've had in years. The attention to detail at Bal Barber is unmatched. I'll be a regular."</blockquote>
+                <cite>- David R.</cite>
+            </div>
+            <div class="testimonial-item">
+                <blockquote>"Booking online was so easy. The shop is clean, the staff is professional, and my beard has never looked better."</blockquote>
+                <cite>- Michael B.</cite>
+            </div>
+            <div class="testimonial-item">
+                <blockquote>"A truly premium experience. The hot towel shave was incredibly relaxing. 10/10, highly recommend."</blockquote>
+                <cite>- James S.</cite>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer-light">
+        <p>&copy; 2025 - <strong>Bal Barber</strong> | <a href="/Home/Faq">FAQ</a> | <a href="/Home/About">About Us</a></p>
+    </footer>
+</div>
+
+<style>
+    :root {
+        --primary-color: #008080; /* Teal */
+        --secondary-color: #1a237e; /* Navy Blue */
+        --text-color: #333333;
+        --background-light: #f4f8fb;
+        --card-background: #ffffff;
+    }
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        background-color: var(--background-light);
+        margin: 0;
+        color: var(--text-color);
+    }
+
+    .home-container {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    /* --- Global H2 Styling --- */
+    h2 {
+        text-align: center;
+        color: var(--secondary-color);
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 30px;
+    }
+
+    /* --- Hero Section (Light) --- */
+    .hero-light {
+        flex-grow: 1;
+        display: flex;
+        justify-content: center; /* Changed back to center for a strong title */
+        align-items: center;
+        text-align: center;
+        background: linear-gradient(45deg, var(--background-light), #e0f2f1);
+        padding: 80px 5%;
+        min-height: 400px;
+        position: relative;
+    }
+
+        .hero-light::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 45%;
+            height: 100%;
+            background-color: var(--primary-color);
+            clip-path: polygon(100% 0, 0% 100%, 100% 100%);
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+    .hero-content-light {
+        max-width: 600px;
+        padding: 20px;
+        z-index: 1;
+    }
+
+    .hero-light h1 {
+        font-size: 3.2rem;
+        font-weight: 700;
+        color: var(--secondary-color);
+        margin-bottom: 15px;
+    }
+
+    .hero-light p {
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+        color: var(--text-color);
+    }
+
+    .hero-icon-light i {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 10px;
+    }
+
+    .btn-main-light {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 14px 40px;
+        border-radius: 5px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+        box-shadow: 0 4px 10px rgba(0, 128, 128, 0.3);
+    }
+
+        .btn-main-light:hover {
+            background-color: #005f5f; /* Darker teal */
+            transform: translateY(-2px);
+        }
+
+    /* --- Features Section (Light) --- */
+    .features-light {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        background-color: #ffffff;
+        padding: 50px 20px;
+        text-align: center;
+        border-top: 1px solid #e0e0e0;
+    }
+
+    .feature-light {
+        background: var(--card-background);
+        border-radius: 8px;
+        border-bottom: 4px solid var(--primary-color);
+        width: 280px;
+        padding: 30px;
+        margin: 15px;
+        transition: 0.3s;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+        .feature-light:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-light i {
+            font-size: 2.4rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .feature-light h3 {
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .feature-light p {
+            color: #666666;
+            font-size: 0.95rem;
+        }
+
+    /* --- NEW: Services Section --- */
+    .services-light {
+        padding: 60px 20px;
+        background-color: var(--background-light); /* Light gray bg */
+    }
+
+    .service-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .service-item {
+        background: var(--card-background);
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        width: 260px;
+        padding: 25px;
+        text-align: left;
+        position: relative;
+        overflow: hidden; /* For price badge */
+        transition: 0.3s;
+    }
+
+        .service-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+        }
+
+    .price-badge {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background-color: var(--primary-color);
+        color: white;
+        font-weight: 600;
+        padding: 5px 15px;
+        border-bottom-left-radius: 8px;
+    }
+
+    .service-item h3 {
+        color: var(--secondary-color);
+        font-weight: 700;
+        margin-bottom: 10px;
+        margin-top: 10px; /* Space from price */
+    }
+
+    .service-item p {
+        color: #666666;
+        font-size: 0.9rem;
+    }
+
+    /* --- NEW: Testimonials Section --- */
+    .testimonials-light {
+        padding: 60px 20px;
+        background-color: #ffffff; /* White bg */
+    }
+
+    .testimonial-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .testimonial-item {
+        background: var(--background-light); /* Light gray card */
+        border-left: 5px solid var(--primary-color);
+        width: 300px;
+        padding: 25px;
+        border-radius: 5px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+        .testimonial-item blockquote {
+            margin: 0 0 15px 0;
+            font-style: italic;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .testimonial-item cite {
+            font-style: normal;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+    /* --- Footer (Light) --- */
+    .footer-light {
+        text-align: center;
+        background: #ffffff;
+        padding: 20px 0;
+        border-top: 1px solid #e0e0e0;
+        color: #666666;
+    }
+
+        .footer-light p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .footer-light a {
+            color: var(--primary-color);
+            text-decoration: none;
+            margin: 0 5px;
+            transition: 0.3s;
+        }
+
+            .footer-light a:hover {
+                color: var(--secondary-color);
+                text-decoration: underline;
+            }
+
+    /* Media Queries for Responsiveness */
+    @@media (max-width: 768px) {
+        .hero-light {
+            text-align: center;
+            justify-content: center;
+        }
+
+            .hero-light::after {
+                display: none; /* Hide asymmetrical shape on mobile */
+            }
+
+            .hero-light h1 {
+                font-size: 2.5rem;
+            }
+
+        .hero-content-light {
+            padding: 0;
+        }
+    }
+</style>

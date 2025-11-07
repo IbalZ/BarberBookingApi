@@ -1,0 +1,182 @@
+﻿@model IEnumerable<BarberBookingAPI.Models.Appointment>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+<div class="appointments-container">
+    <h2><i class="fas fa-calendar-check"></i> Appointments Management</h2>
+
+    @if (!Model.Any())
+    {
+        <p class="no-appointments">
+            No appointments found.
+            Click below to add the first one!
+        </p>
+    }
+    else
+    {
+        <div class="table-wrapper">
+            <table class="table-custom">
+                <thead>
+                    <tr>
+                        <th>Customer Name</th>
+                        <th>Appointment Date</th>
+                        <th>Service</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var appointment in Model)
+                    {
+                        <tr>
+                            <td>@appointment.customer_name</td>
+                            <td>@appointment.appointment_date.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>@appointment.service</td>
+                            <td class="actions">
+                                <a asp-action="Edit" asp-route-id="@appointment.appointment_id" class="btn-edit"><i class="fas fa-edit"></i> Edit</a>
+                                <a asp-action="Delete" asp-route-id="@appointment.appointment_id" class="btn-delete"><i class="fas fa-trash-alt"></i> Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <div class="text-center" style="margin-top: 30px;">
+        <a asp-action="Create" class="btn-create"><i class="fas fa-plus-circle"></i> Book New Appointment</a>
+    </div>
+</div>
+
+<style>
+    :root {
+        --primary-color: #008080; /* Teal */
+        --secondary-color: #1a237e; /* Navy Blue */
+        --success-color: #16a34a; /* Green */
+        --danger-color: #dc2626; /* Red */
+        --warning-color: #f59e0b; /* Amber */
+        --background-light: #f4f8fb;
+        --card-background: #ffffff;
+        --text-color: #333333;
+    }
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        background: var(--background-light);
+        margin: 0;
+        color: var(--text-color);
+    }
+
+    .appointments-container {
+        max-width: 1000px;
+        margin: 60px auto;
+        background: var(--card-background);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        text-align: center;
+    }
+
+        .appointments-container h2 {
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+            .appointments-container h2 i {
+                color: var(--primary-color);
+                margin-right: 10px;
+            }
+
+    .no-appointments {
+        font-size: 1.1rem;
+        color: #555;
+        margin: 20px 0;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+        border-radius: 10px;
+        border: 1px solid #e0e0e0;
+    }
+
+    .table-custom {
+        width: 100%;
+        border-collapse: collapse;
+        color: var(--text-color);
+    }
+
+        .table-custom th {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 14px;
+            font-weight: 600;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .table-custom td {
+            padding: 14px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: left;
+        }
+
+        .table-custom tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-custom tr:hover {
+            background-color: var(--background-light);
+            transition: 0.3s;
+        }
+
+    .actions {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .btn-edit, .btn-delete, .btn-create {
+        padding: 8px 15px;
+        border-radius: 6px;
+        font-weight: 600;
+        text-decoration: none;
+        color: white;
+        transition: 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        border: none;
+    }
+
+    .btn-edit {
+        background-color: var(--warning-color);
+    }
+
+        .btn-edit:hover {
+            background-color: #d97706;
+            transform: scale(1.05);
+        }
+
+    .btn-delete {
+        background-color: var(--danger-color);
+    }
+
+        .btn-delete:hover {
+            background-color: #b91c1c;
+            transform: scale(1.05);
+        }
+
+    .btn-create {
+        background-color: var(--success-color);
+        font-weight: 600;
+        padding: 12px 25px;
+        border-radius: 6px;
+    }
+
+        .btn-create:hover {
+            background-color: #15803d;
+            transform: scale(1.05);
+        }
+</style>

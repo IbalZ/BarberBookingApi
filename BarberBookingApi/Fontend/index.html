@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imran’s Salon Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa, #e3f2fd);
+            margin: 0;
+            color: #333;
+        }
+
+        header {
+            background: #283593;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+            header h1 {
+                margin: 0;
+            }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        h2 {
+            color: #1a237e;
+            text-align: center;
+        }
+
+        .booking-form input, .booking-form select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .booking-form button {
+            background: #3949ab;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #283593;
+            color: white;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>💇‍♂️ Imran’s Salon Booking</h1>
+        <p>Book your appointment with style ✂️</p>
+    </header>
+
+    <div class="container">
+        <h2>Book Your Appointment</h2>
+        <form class="booking-form">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="text" id="service" placeholder="Service (e.g., Haircut)" required>
+            <input type="datetime-local" id="date" required>
+            <button type="button" onclick="bookNow()">Book Now</button>
+        </form>
+        <div id="result" style="margin-top: 15px; color: green; text-align: center;"></div>
+    </div>
+
+    <footer>
+        <p>© 2025 Imran’s Salon | Designed by Imran Afizal</p>
+    </footer>
+
+    <script>
+        async function bookNow() {
+            const name = document.getElementById('name').value;
+            const service = document.getElementById('service').value;
+            const date = document.getElementById('date').value;
+
+            const booking = {
+                customer_name: name,
+                service: service,
+                appointment_date: date
+            };
+
+            const res = await fetch("https://localhost:7056/api/Appointments", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(booking)
+            });
+
+            if (res.ok) {
+                document.getElementById('result').innerText = "✅ Appointment booked successfully!";
+            } else {
+                document.getElementById('result').innerText = "❌ Failed to book appointment.";
+            }
+        }
+    </script>
+</body>
+</html>

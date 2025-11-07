@@ -1,0 +1,204 @@
+﻿@{
+    ViewData["Title"] = "FAQ - Bal Barber";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+<div class="faq-wrapper-light">
+    <header class="faq-header-light">
+        <h1>✂️ Bal Barber — Frequently Asked Questions</h1>
+        <p>Need help? We’ve got you covered with the most common questions our clients ask.</p>
+    </header>
+
+    <section class="faq-section-light">
+        <div class="faq-item-light">
+            <h3 class="faq-question">
+                <span><i class="fas fa-cut"></i> What services do you offer?</span>
+                <i class="fas fa-plus toggle-icon"></i>
+            </h3>
+            <p class="faq-answer">
+                We provide a range of grooming services including professional haircuts, beard trims, hot towel shaves, and styling.
+                Visit our <a asp-controller="Home" asp-action="Index" class="faq-link">Home Page</a> for a full list of services and prices.
+            </p>
+        </div>
+
+        <div class="faq-item-light">
+            <h3 class="faq-question">
+                <span><i class="fas fa-clock"></i> What are your working hours?</span>
+                <i class="fas fa-plus toggle-icon"></i>
+            </h3>
+            <p class="faq-answer">
+                We’re open <strong>Monday to Sunday, 9:00 AM – 8:00 PM</strong>. Walk-ins are welcome, but appointments are highly recommended, especially on weekends.
+            </p>
+        </div>
+
+        <div class="faq-item-light">
+            <h3 class="faq-question">
+                <span><i class="fas fa-calendar-check"></i> How do I book an appointment?</span>
+                <i class="fas fa-plus toggle-icon"></i>
+            </h3>
+            <p class="faq-answer">
+                The easiest way to book is through our <a asp-controller="Appointments" asp-action="Index" class="faq-link">Online Booking System</a>.
+                You can select your desired service, barber, and time slot in just a few clicks.
+            </p>
+        </div>
+
+        <div class="faq-item-light">
+            <h3 class="faq-question">
+                <span><i class="fas fa-map-marker-alt"></i> Where are you located?</span>
+                <i class="fas fa-plus toggle-icon"></i>
+            </h3>
+            <p class="faq-answer">
+                Find us at <strong>123 Barber Street, Downtown City</strong>. We are located right next to the central park, with ample street parking available.
+            </p>
+        </div>
+
+        <div class="faq-item-light">
+            <h3 class="faq-question">
+                <span><i class="fas fa-phone"></i> How can I reach you?</span>
+                <i class="fas fa-plus toggle-icon"></i>
+            </h3>
+            <p class="faq-answer">
+                You can contact us by phone at <strong>+60 12-345 6789</strong> or by email at <strong>info@balbarber.com</strong>. We’re always happy to help!
+            </p>
+        </div>
+    </section>
+</div>
+
+<style>
+    :root {
+        --primary-color: #008080; /* Teal */
+        --secondary-color: #1a237e; /* Navy Blue */
+        --text-color: #333333;
+        --background-light: #f4f8fb;
+        --card-background: #ffffff;
+    }
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        background-color: var(--background-light);
+        margin: 0;
+        color: var(--text-color);
+    }
+
+    .faq-wrapper-light {
+        max-width: 900px;
+        margin: 60px auto;
+        background: var(--card-background);
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .faq-header-light {
+        text-align: center;
+        margin-bottom: 40px;
+        border-bottom: 2px solid var(--primary-color);
+        padding-bottom: 20px;
+    }
+
+        .faq-header-light h1 {
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .faq-header-light p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+    .faq-section-light {
+        display: flex;
+        flex-direction: column;
+        gap: 15px; /* Spacing between question items */
+    }
+
+    .faq-item-light {
+        border-bottom: 1px solid #e0e0e0; /* Light separator */
+        padding-bottom: 15px;
+    }
+
+    .faq-question {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--secondary-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0;
+        cursor: pointer;
+        padding: 10px 0;
+    }
+
+        .faq-question span {
+            display: flex;
+            align-items: center;
+        }
+
+        .faq-question i {
+            color: var(--primary-color);
+            margin-right: 12px;
+            min-width: 20px; /* Aligns icons nicely */
+        }
+
+        .faq-question .toggle-icon {
+            margin-right: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-question.active .toggle-icon {
+            transform: rotate(45deg);
+        }
+
+    .faq-answer {
+        color: #555;
+        font-size: 1rem;
+        line-height: 1.7;
+        margin-top: 10px;
+        padding-left: 32px; /* Indent answer under icon */
+        display: none; /* Hidden by default */
+    }
+
+    .faq-link {
+        color: var(--primary-service);
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+        .faq-link:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const questions = document.querySelectorAll('.faq-question');
+
+        questions.forEach(question => {
+            question.addEventListener('click', () => {
+                // Find the answer panel
+                const answer = question.nextElementSibling;
+                // Find the icon
+                const icon = question.querySelector('.toggle-icon');
+
+                // Toggle the 'active' class on the question
+                question.classList.toggle('active');
+
+                // Toggle the answer display
+                if (answer.style.display === "block") {
+                    answer.style.display = "none";
+                    icon.classList.remove('fa-minus');
+                    icon.classList.add('fa-plus');
+                } else {
+                    answer.style.display = "block";
+                    icon.classList.remove('fa-plus');
+                    icon.classList.add('fa-minus');
+                }
+            });
+        });
+    });
+</script>

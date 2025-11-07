@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35222.181
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BarberBookingApi", "BarberBookingApi\BarberBookingApi.csproj", "{C8801967-37E3-4CE1-B27C-0F97BD46EBCC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C8801967-37E3-4CE1-B27C-0F97BD46EBCC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C8801967-37E3-4CE1-B27C-0F97BD46EBCC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C8801967-37E3-4CE1-B27C-0F97BD46EBCC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C8801967-37E3-4CE1-B27C-0F97BD46EBCC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4D47EAE6-D1F4-4822-9E0A-15570495683C}
+	EndGlobalSection
+EndGlobal

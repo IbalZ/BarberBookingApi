@@ -1,0 +1,203 @@
+﻿@{
+    ViewData["Title"] = "About Us - Bal Barber";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+<div class="about-container-light">
+    <section class="about-header-light">
+        <h1>✂️ About Bal Barber</h1>
+        <p>Precision cuts. Modern style. Unmatched service.</p>
+    </section>
+
+    <section class="about-section-light">
+        <h2><i class="fas fa-bullseye"></i> Our Mission</h2>
+        <p>
+            At <strong>Bal Barber</strong>, our mission is simple: to deliver confidence through style. We believe a great haircut is more than just a service; it's an experience. We've built a space where classic grooming techniques meet modern style, all tailored to you.
+        </p>
+    </section>
+
+    <section class="about-section-light">
+        <h2><i class="fas fa-users"></i> Meet the Team</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <img src="https" alt="Bal Singh - Founder & Master Barber" class="team-photo" />
+                <h3>Bal Singh</h3>
+                <span>Founder & Master Barber</span>
+                <p>With over 15 years of experience, Bal specializes in classic cuts and precision razor work.</p>
+            </div>
+
+            <div class="team-member">
+                <img src="https" alt="Alex Chen - Senior Barber" class="team-photo" />
+                <h3>Alex Chen</h3>
+                <span>Senior Barber</span>
+                <p>Alex is our expert in modern fades and contemporary styling, always up on the latest trends.</p>
+            </div>
+
+            <div class="team-member">
+                <img src="https" alt="Maria Gomez - Barber & Beard Specialist" class="team-photo" />
+                <h3>Maria Gomez</h3>
+                <span>Barber & Beard Specialist</span>
+                <p>Maria brings artistry to every beard trim and hot towel shave, ensuring perfect lines.</p>
+            </div>
+
+            <div class="team-member">
+                <img src="https" alt="David Lee - Junior Barber" class="team-photo" />
+                <h3>David Lee</h3>
+                <span>Junior Barber</span>
+                <p>David is our rising star, passionate about delivering clean cuts and a great client experience.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section-light contact-section-light">
+        <h2><i class="fas fa-envelope"></i> Get In Touch</h2>
+        <p>
+            Have a question or want to book? We'd love to hear from you.
+            <br />
+            Contact us at <strong>info@balbarber.com</strong> or call <strong>+60 12-345 6789</strong>.
+        </p>
+    </section>
+</div>
+
+<style>
+    :root {
+        --primary-color: #008080; /* Teal */
+        --secondary-color: #1a237e; /* Navy Blue */
+        --text-color: #333333;
+        --background-light: #f4f8fb;
+        --card-background: #ffffff;
+    }
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        background-color: var(--background-light);
+        margin: 0;
+        color: var(--text-color);
+    }
+
+    .about-container-light {
+        max-width: 950px;
+        margin: 60px auto;
+        background: var(--card-background);
+        padding: 40px 50px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .about-header-light {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+        .about-header-light h1 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+
+        .about-header-light p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-top: 10px;
+        }
+
+    .about-section-light {
+        margin-bottom: 40px;
+    }
+
+        .about-section-light h2 {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+            .about-section-light h2 i {
+                color: var(--primary-color);
+            }
+
+        .about-section-light p {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+    /* --- NEW Team Grid --- */
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        justify-content: center;
+    }
+
+    .team-member {
+        background: var(--background-light); /* Light gray bg */
+        border-radius: 10px;
+        text-align: center;
+        padding: 25px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+    .team-photo {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        border: 4px solid var(--primary-color);
+        margin-bottom: 15px;
+        background-color: #ddd; /* Placeholder color */
+        object-fit: cover;
+    }
+
+    .team-member h3 {
+        color: var(--secondary-color);
+        font-weight: 700;
+        font-size: 1.3rem;
+        margin: 10px 0 5px 0;
+    }
+
+    .team-member span {
+        color: var(--primary-color);
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .team-member p {
+        color: #666;
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+
+    /* --- Contact Section --- */
+    .contact-section-light {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 2px solid #e0e0e0; /* Lighter border */
+    }
+
+        .contact-section-light h2 {
+            border-bottom: none; /* Remove border for contact */
+            justify-content: center;
+        }
+
+        .contact-section-light p {
+            margin-top: 10px;
+            color: #555;
+            font-size: 1.1rem;
+        }
+</style>
